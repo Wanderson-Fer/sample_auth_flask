@@ -59,5 +59,32 @@ def create_user():
     return jsonify({"message": "Dados inválidos"}), 401
 
 
+@app.route('/user/<int:user_id>', methods=['GET'])
+@login_required
+def get_user(user_id):
+    """ get specif user """
+    user = User.query.get(user_id)
+
+    if user:
+        return {"User": user.username}
+
+    return jsonify({"message": "Usuário não encontrado"}), 404
+
+
+@app.route('/user/<int:user_id>', methods=['PUT'])
+@login_required
+def update_user(user_id):
+    """ updating specif user """
+    data = request.json
+    user = User.query.get(user_id)
+
+    if user:
+        user.username = data.get("username")
+        user.password = data.get("password")
+        return jsonify({"message": f"Usuário {user.username} atualizado com sucesso"})
+
+    return jsonify({"message": "Usuário não encontrado"}), 404
+
+
 if __name__ == "__main__":
     app.run(debug=True)
