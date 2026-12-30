@@ -81,6 +81,8 @@ def update_user(user_id):
     if user:
         user.username = data.get("username")
         user.password = data.get("password")
+
+        db.session.commit()
         return jsonify({"message": f"Usuário {user.username} atualizado com sucesso"})
 
     return jsonify({"message": "Usuário não encontrado"}), 404
