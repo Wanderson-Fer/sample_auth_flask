@@ -71,6 +71,20 @@ def get_user(user_id):
     return jsonify({"message": "Usuário não encontrado"}), 404
 
 
+@app.route('/user/<int:user_id>', methods=['DELETE'])
+@login_required
+def delete_user(user_id):
+    """ deleting specif user """
+    user = User.query.get(user_id)
+
+    if user:
+        db.session.delete(user)
+        db.session.commit()
+        return jsonify({"message": "Usuário deletado com sucesso"})
+
+    return jsonify({"message": "Usuário não encontrado"}), 404
+
+
 @app.route('/user/<int:user_id>', methods=['PUT'])
 @login_required
 def update_user(user_id):
