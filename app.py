@@ -16,6 +16,7 @@ login_manager.login_view = 'login'
 
 @login_manager.user_loader
 def load_user(user_id):
+    """ load user """
     return User.query.get(user_id)
 
 @app.route('/login', methods=['POST'])
@@ -33,11 +34,6 @@ def login():
             return jsonify({"message": "Autenticação realizada com sucesso"}), 200
 
     return jsonify({"message": "Credenciais inválidas!"}), 400
-
-@app.route('/hello-world', methods=['Get'])
-def hello_world():
-    """ Hi """
-    return "Hello world"
 
 
 if __name__ == "__main__":
