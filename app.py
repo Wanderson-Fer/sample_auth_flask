@@ -77,7 +77,7 @@ def delete_user(user_id):
     """ deleting specif user """
     user = User.query.get(user_id)
 
-    if user:
+    if user and user_id != current_user.id:
         db.session.delete(user)
         db.session.commit()
         return jsonify({"message": "Usuário deletado com sucesso"})
